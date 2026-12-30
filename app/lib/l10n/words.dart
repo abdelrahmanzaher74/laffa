@@ -1054,7 +1054,7 @@ abstract class Words {
   /// No description provided for @dayChanged.
   ///
   /// In en, this message translates to:
-  /// **'Goods arrived or a receipt was written while you counted. The numbers are updated, check them.'**
+  /// **'Goods arrived or a receipt was written while you counted. Count again from the start.'**
   String get dayChanged;
 
   /// No description provided for @nothingToClose.

@@ -561,7 +561,7 @@ class WordsEn extends Words {
 
   @override
   String get dayChanged =>
-      'Goods arrived or a receipt was written while you counted. The numbers are updated, check them.';
+      'Goods arrived or a receipt was written while you counted. Count again from the start.';
 
   @override
   String get nothingToClose => 'Nothing happened since the last closing.';

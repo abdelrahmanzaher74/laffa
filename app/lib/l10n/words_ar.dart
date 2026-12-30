@@ -561,7 +561,7 @@ class WordsAr extends Words {
 
   @override
   String get dayChanged =>
-      'وصل تحميل أو اتكتب ورق وانت بتعد. الأرقام اتحدثت، راجعها.';
+      'وصل تحميل أو اتكتب ورق وانت بتعد. عد من الأول.';
 
   @override
   String get nothingToClose => 'مفيش حركة من آخر تقفيل.';
