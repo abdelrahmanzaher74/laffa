@@ -1,0 +1,15 @@
+name: laffa_server
+description: The office side of Laffa. One program, one database file, one web page.
+version: 1.0.0
+publish_to: none
+environment:
+  sdk: ^3.13.0
+dependencies:
+  crypto: ^3.0.7
+  laffa_core:
+    path: ../core
+  shelf: ^1.4.2
+  sqlite3: ^3.4.0
+dev_dependencies:
+  lints: ^6.1.0
+  test: ^1.31.0

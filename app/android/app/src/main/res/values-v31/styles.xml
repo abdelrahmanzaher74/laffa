@@ -1,0 +1,6 @@
+<resources>
+    <style name="LaunchTheme" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@color/carbon</item>
+        <item name="android:windowSplashScreenBackground">@color/carbon</item>
+    </style>
+</resources>

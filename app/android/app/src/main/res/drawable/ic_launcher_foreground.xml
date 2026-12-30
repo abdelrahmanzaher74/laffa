@@ -1,0 +1,9 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- The receipt book: a white sheet, and the pink copy that stays behind it -->
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.82" android:scaleY="0.82" android:translateX="-1" android:translateY="3">
+        <path android:fillColor="#FFB8C9" android:pathData="M42,31h38v46l-4.75,-4 -4.75,4 -4.75,-4 -4.75,4 -4.75,-4 -4.75,4 -4.75,-4 -4.75,4z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M30,24h40v52l-5,-4 -5,4 -5,-4 -5,4 -5,-4 -5,4 -5,-4 -5,4z" />
+        <path android:fillColor="#C8102E" android:pathData="M36,31h15v5h-15z" />
+        <path android:fillColor="#27348B" android:pathData="M36,42h28v3h-28zM36,50h28v3h-28zM36,58h16v3h-16z" />
+    </group>
+</vector>

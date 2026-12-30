@@ -1,0 +1,392 @@
+{
+  "@@locale": "en",
+  "appName": "Laffa",
+  "welcomeLine": "Selling, collecting and counting the van, with no internet.",
+  "tryDemo": "Try it with a demo company",
+  "tryDemoHint": "Everything works, with no account and no server.",
+  "haveCode": "I have a code from the office",
+  "otherLanguage": "عربي",
+  "signInTitle": "Sign in with the office's code",
+  "officeAddress": "Office address",
+  "officeAddressHint": "For example 192.168.1.20:8080",
+  "officeCode": "Code (8 digits)",
+  "signIn": "Sign in",
+  "signInOnce": "You need a connection only now. After this, everything works without one.",
+  "badAddress": "This address will not work. Use one that starts with https, or a computer on the same network.",
+  "badCode": "The code has 8 digits.",
+  "problemNoConnection": "The office cannot be reached. Check the connection and the address.",
+  "problemTrouble": "Something answered, but it is not the office. Check the address, or whether the Wi-Fi wants you to sign in.",
+  "problemWrongCode": "Wrong code. Check it with the office.",
+  "problemCodeUsed": "This code was used on another phone. Ask for a new one.",
+  "problemTooMany": "Too many wrong tries. Wait ten minutes.",
+  "problemSignedOut": "The office no longer knows this phone. Call the office. Your receipts are safe here.",
+  "tabRoute": "Route",
+  "tabVan": "Van",
+  "tabBook": "Book",
+  "tabClose": "Close",
+  "routeToday": "Today's route",
+  "allCustomers": "All customers",
+  "visitedOf": "Visited {done} of {all}",
+  "@visitedOf": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "next": "Next",
+  "owes": "Owes",
+  "owesNothing": "Owes nothing",
+  "inCredit": "We owe them",
+  "search": "Search by name",
+  "noRouteToday": "No visits are planned for today. You can sell to anyone under All customers.",
+  "noCustomers": "No customers yet. The office adds them and they arrive when there is a connection.",
+  "nothingFound": "Nothing with this name.",
+  "routeDone": "Today's route is done.",
+  "sell": "Sell",
+  "collect": "Collect",
+  "takeBack": "Return",
+  "map": "Map",
+  "call": "Call",
+  "noApp": "No app on this phone can open this.",
+  "creditLimit": "Credit limit",
+  "cashOnly": "Cash only",
+  "noLimit": "No limit",
+  "receiptsHere": "Receipts on this phone",
+  "noReceipts": "No receipts yet.",
+  "carton": "Carton",
+  "piece": "Piece",
+  "left": "{quantity} left",
+  "@left": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "noneLeft": "None left in the van",
+  "perCarton": "{count} in a carton",
+  "@perCarton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "add": "Add {name}",
+  "@add": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "remove": "Take off {name}",
+  "@remove": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "howMany": "How many? ({unit})",
+  "@howMany": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "atMost": "The van has {most}",
+  "@atMost": {
+    "placeholders": {
+      "most": {
+        "type": "String"
+      }
+    }
+  },
+  "continueButton": "Continue",
+  "total": "Total",
+  "emptyVan": "The van is empty. The office loads it, and that arrives with a connection.",
+  "checkout": "Check and save",
+  "subtotal": "Subtotal",
+  "discount": "Discount",
+  "noDiscount": "No discount",
+  "discountMost": "The most you may take off here is {amount} pounds",
+  "@discountMost": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paidNow": "What do they pay now?",
+  "allCash": "All cash",
+  "allCredit": "On account",
+  "partCash": "Part cash",
+  "paidCash": "Paid in cash",
+  "restOnAccount": "Added to the balance",
+  "overCredit": "This passes the credit limit by {amount} pounds.",
+  "@overCredit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "overCreditHint": "You can go on. The office will see it.",
+  "save": "Save the receipt",
+  "saveAnyway": "Save anyway",
+  "sellPageTitle": "Sell to {name}",
+  "@sellPageTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "returnPageTitle": "Return from {name}",
+  "@returnPageTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "good": "Good",
+  "damaged": "Damaged",
+  "goodHint": "Goes back on sale",
+  "deduction": "Taken off the value",
+  "returnValue": "Value",
+  "refundHow": "How do they get the money?",
+  "offBalance": "Off the balance",
+  "refundCash": "All in cash",
+  "refundPart": "Part cash",
+  "refunded": "Refunded in cash",
+  "notEnoughCash": "You hold only {amount} pounds.",
+  "@notEnoughCash": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "collectTitle": "Collect from {name}",
+  "@collectTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "amount": "Amount",
+  "wholeBalance": "The whole balance",
+  "moreThanOwed": "This is more than they owe. They will be {amount} pounds in credit.",
+  "@moreThanOwed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "saveCollection": "I have the cash",
+  "notSavedRules": "Not saved: the stock or the balance changed. Check the numbers.",
+  "receiptSale": "Sales receipt",
+  "receiptReturn": "Return receipt",
+  "receiptCollection": "Cash receipt",
+  "receiptClose": "Day close",
+  "date": "Date",
+  "customer": "Customer",
+  "rep": "Rep",
+  "item": "Item",
+  "quantity": "Quantity",
+  "balanceAfter": "Balance after this receipt",
+  "receivedFrom": "Received from {name}",
+  "@receivedFrom": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notTax": "This is not a tax invoice",
+  "share": "Send to the customer",
+  "shareText": "Receipt {number} from {company}",
+  "@shareText": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "done": "Done",
+  "saved": "Saved on this phone",
+  "allArrived": "The office has everything",
+  "allArrivedAt": "The office has everything · {time}",
+  "@allArrivedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "nothingYet": "No receipts yet",
+  "willSend": "They go by themselves when there is a connection.",
+  "sending": "Sending now…",
+  "sendNow": "Send now",
+  "refusedNote": "The office did not take some receipts. Call them with the marked numbers.",
+  "refusedMark": "Not taken by the office",
+  "waitingMark": "Not sent yet",
+  "tryAgain": "Try again",
+  "lastSent": "Last reached the office: {time}",
+  "@lastSent": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "neverSent": "This phone has not reached the office yet.",
+  "practiceNetwork": "Practice connection",
+  "practiceOff": "Off: as if the phone had no internet. Receipts wait here.",
+  "practiceOn": "On: receipts reach a pretend office inside the app.",
+  "bookTitle": "Receipt book",
+  "bookNumber": "Book number {number}",
+  "@bookNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "today": "Today",
+  "sinceClose": "Since the last closing",
+  "before": "Earlier",
+  "vanTitle": "In the van",
+  "vanEmpty": "There are no goods in the van.",
+  "loadedToday": "Loaded today",
+  "damagedInVan": "Damaged, going back",
+  "closeTitle": "Close the day",
+  "openSince": "Since {time}",
+  "@openSince": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cashExpected": "Cash you should have",
+  "cashSales": "Cash sales",
+  "collections": "Collections",
+  "refunds": "Refunds",
+  "openingCash": "Carried over from the old phone",
+  "goodsExpected": "Goods that should be left",
+  "opening": "Opening",
+  "loaded": "Loaded",
+  "sold": "Sold",
+  "returned": "Returned",
+  "shouldBe": "Expected",
+  "startCount": "Start counting",
+  "countTitle": "Count goods and cash",
+  "matches": "Matches",
+  "typeCount": "Type the count",
+  "countOf": "Count of {name}",
+  "@countOf": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cashInHand": "Cash in your hand",
+  "countCash": "Count the cash",
+  "toCount": "{count, plural, one{1 thing left to count} other{{count} things left to count}}",
+  "@toCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "closeNow": "Close the day",
+  "closeQuestion": "Close the day?",
+  "closeAllMatch": "Everything matches. A new day starts with the goods you counted.",
+  "closeDifferences": "{count, plural, one{1 count is different} other{{count} counts are different}}. The office will see it.",
+  "@closeDifferences": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "back": "Back",
+  "dayChanged": "Goods arrived or a receipt was written while you counted. The numbers are updated, check them.",
+  "nothingToClose": "Nothing happened since the last closing.",
+  "counted": "Counted",
+  "difference": "Difference",
+  "noDifference": "No difference",
+  "short": "{quantity} short",
+  "@short": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "over": "{quantity} over",
+  "@over": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "settings": "Settings",
+  "language": "Language",
+  "company": "Company",
+  "companyPhone": "Company phone",
+  "discountLimit": "Your discount limit",
+  "leaveDemo": "Leave the demo",
+  "leaveDemoHint": "This erases the demo receipts from this phone.",
+  "signOut": "Sign out",
+  "signOutHint": "Receipts that arrived stay with the office. Signing in again needs a new code.",
+  "signOutBlocked": "Some receipts have not reached the office. Send them first, then sign out.",
+  "licences": "Font and library licences",
+  "demoBadge": "Demo",
+  "pounds": "pounds",
+  "close": "Close",
+  "clear": "Clear",
+  "ok": "OK",
+  "pagePhone": "Phone",
+  "address": "Address",
+  "cartons": "{count, plural, one{1 carton} other{{count} cartons}}",
+  "@cartons": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pieces": "{count, plural, one{1 piece} other{{count} pieces}}",
+  "@pieces": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unsent": "{count, plural, one{1 receipt not sent yet} other{{count} receipts not sent yet}}",
+  "@unsent": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+.dart_tool/
+.idea/
+.gradle/
+.kotlin/
+build/
+*.iml
+local.properties
+.flutter-plugins-dependencies
+*.jks
+*.keystore
+keystore.properties
+*.db
+*.db-shm
+*.db-wal
+__pycache__/
+/server/data/

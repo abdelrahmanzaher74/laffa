@@ -1,0 +1,9 @@
+name: laffa_core
+description: The rules of selling from a van. Plain Dart, shared by the phone app and the office server.
+version: 1.0.0
+publish_to: none
+environment:
+  sdk: ^3.13.0
+dev_dependencies:
+  lints: ^6.1.0
+  test: ^1.31.0
