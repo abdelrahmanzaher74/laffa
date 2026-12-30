@@ -69,8 +69,12 @@ def tap(text, **how):
 
 def press(keys):
     for key in keys:
-        exact = [n for n in nodes() if words(n).strip() == key]
-        if not exact:
+        for _ in range(10):
+            exact = [n for n in nodes() if words(n).strip() == key]
+            if exact:
+                break
+            time.sleep(1)
+        else:
             raise SystemExit(f"no key {key!r} on the keypad")
         touch(exact[0])
     tap("OK")

@@ -6,7 +6,7 @@ An Android app for sales reps who sell from a van. Orders, cash collection and v
 
 ![Four Laffa screens](docs/screens.png)
 
-[**Download the APK**](https://github.com/abdelrahmanzaher74/laffa/releases/latest) (Android 7 or later)
+[**Download the APK**](https://github.com/abdelrahmanzaher74/laffa/releases/latest) (Android 7 or later). `laffa-1.0.0.apk` is for almost every phone. If it does not install on an old one, take `laffa-1.0.0-old-phones.apk`
 
 ## Try it without a server
 
