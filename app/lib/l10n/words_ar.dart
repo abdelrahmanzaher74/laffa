@@ -560,8 +560,7 @@ class WordsAr extends Words {
   String get back => 'رجوع';
 
   @override
-  String get dayChanged =>
-      'وصل تحميل أو اتكتب ورق وانت بتعد. عد من الأول.';
+  String get dayChanged => 'وصل تحميل أو اتكتب ورق وانت بتعد. عد من الأول.';
 
   @override
   String get nothingToClose => 'مفيش حركة من آخر تقفيل.';

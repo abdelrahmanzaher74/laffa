@@ -52,6 +52,9 @@ class MoneyText extends StatelessWidget {
   }
 }
 
+/// True when the letters are so big that things beside each other should go under each other.
+bool bigLetters(BuildContext context) => MediaQuery.textScalerOf(context).scale(10) > 14;
+
 /// Amounts under each other, with their red lines in one line, in Arabic too.
 class MoneyColumn extends StatelessWidget {
   const MoneyColumn({super.key, required this.child, this.width = 104});
@@ -61,7 +64,7 @@ class MoneyColumn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ConstrainedBox(
-    constraints: BoxConstraints(minWidth: MediaQuery.textScalerOf(context).scale(width)),
+    constraints: BoxConstraints(minWidth: bigLetters(context) ? 0 : MediaQuery.textScalerOf(context).scale(width)),
     child: Align(alignment: Alignment.centerRight, widthFactor: 1, heightFactor: 1, child: child),
   );
 }
@@ -81,6 +84,9 @@ class Serial extends StatelessWidget {
     style: TextStyle(fontFamily: serialFont, fontWeight: FontWeight.w700, fontSize: size, height: 1.2, color: Tint.serial),
   );
 }
+
+/// Titles and buttons are big already. Past this size their words would break in the middle.
+Widget _notTooBig(Widget child) => MediaQuery.withClampedTextScaling(maxScaleFactor: 1.5, child: child);
 
 enum Tone { carbon, white, pink }
 
@@ -103,6 +109,7 @@ class BigButton extends StatelessWidget {
       Tone.pink => (Tint.pink, Tint.plum),
     };
     return Semantics(
+      container: true,
       button: true,
       enabled: !off,
       child: Material(
@@ -123,14 +130,16 @@ class BigButton extends StatelessWidget {
                 children: [
                   if (icon != null) ...[Icon(icon, color: off ? Tint.text : front, size: 22), const SizedBox(width: 8)],
                   Flexible(
-                    child: Text(
-                      label,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: small ? 16 : 19,
-                        height: 1.2,
-                        fontWeight: FontWeight.w600,
-                        color: off ? Tint.text : front,
+                    child: _notTooBig(
+                      Text(
+                        label,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: small ? 16 : 19,
+                          height: 1.2,
+                          fontWeight: FontWeight.w600,
+                          color: off ? Tint.text : front,
+                        ),
                       ),
                     ),
                   ),
@@ -216,11 +225,13 @@ class Cover extends StatelessWidget {
                 children: [
                   Semantics(
                     header: true,
-                    child: Text(
-                      title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontFamily: signFont, fontSize: 25, height: 1.25, color: Colors.white),
+                    child: _notTooBig(
+                      Text(
+                        title,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(fontFamily: signFont, fontSize: 25, height: 1.25, color: Colors.white),
+                      ),
                     ),
                   ),
                   if (subtitle != null)
@@ -276,30 +287,33 @@ class SectionTitle extends StatelessWidget {
 
 /// A name on one side and an amount on the other, over a ruled line.
 class SumRow extends StatelessWidget {
-  const SumRow(this.name, this.value, {super.key, this.strong = false, this.onTap, this.color = Tint.text});
+  const SumRow(this.name, this.value, {super.key, this.strong = false, this.color = Tint.text});
 
   final String name;
   final int value;
   final bool strong;
-  final VoidCallback? onTap;
   final Color color;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 7),
-    child: Row(
-      children: [
-        Expanded(
-          child: Text(
-            name,
-            style: TextStyle(fontSize: strong ? 18 : 16, fontWeight: strong ? FontWeight.w600 : FontWeight.w400, color: color),
-          ),
-        ),
-        const SizedBox(width: 12),
-        MoneyColumn(child: MoneyText(value, size: strong ? 22 : 17, color: color)),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final title = Text(
+      name,
+      style: TextStyle(fontSize: strong ? 18 : 16, fontWeight: strong ? FontWeight.w600 : FontWeight.w400, color: color),
+    );
+    final amount = MoneyText(value, size: strong ? 22 : 17, color: color);
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 7),
+      // With big letters a long name and a long amount do not fit beside each other
+      child: bigLetters(context)
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [title, Align(alignment: AlignmentDirectional.centerEnd, child: amount)],
+            )
+          : Row(
+              children: [Expanded(child: title), const SizedBox(width: 12), MoneyColumn(child: amount)],
+            ),
+    );
+  }
 }
 
 /// Yellow: read this before you go on.
@@ -365,6 +379,7 @@ class Choice<T> extends StatelessWidget {
         for (final (value, label) in options)
           Expanded(
             child: Semantics(
+              container: true,
               button: true,
               selected: value == chosen,
               inMutuallyExclusiveGroup: true,
@@ -377,13 +392,15 @@ class Choice<T> extends StatelessWidget {
                     constraints: const BoxConstraints(minHeight: 50),
                     alignment: Alignment.center,
                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-                    child: Text(
-                      label,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontWeight: FontWeight.w600,
-                        height: 1.2,
-                        color: value == chosen ? Colors.white : Tint.carbon,
+                    child: _notTooBig(
+                      Text(
+                        label,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          height: 1.2,
+                          color: value == chosen ? Colors.white : Tint.carbon,
+                        ),
                       ),
                     ),
                   ),

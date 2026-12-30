@@ -138,6 +138,27 @@ class EntryRow extends StatelessWidget {
       Collection(:final customerName) => customerName,
       DayClose(:final matches) => matches ? w.noDifference : w.difference,
     };
+    final amount = MoneyText(doc.total, size: 19);
+    final about = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 10,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Serial(doc.number, size: 17),
+            Text(w.kindOf(doc), style: const TextStyle(fontWeight: FontWeight.w600)),
+          ],
+        ),
+        Text(name),
+        Text(
+          entry.delivery == Delivery.arrived
+              ? w.dayAndTime(doc.at)
+              : '${w.dayAndTime(doc.at)}  ·  ${entry.delivery == Delivery.waiting ? w.waitingMark : w.refusedMark}',
+          style: TextStyle(fontSize: 14, color: waiting ? Tint.plum : Tint.soft),
+        ),
+      ],
+    );
     return Material(
       color: waiting ? Tint.pink : Tint.sheet,
       shape: const Border(bottom: BorderSide(color: Tint.line)),
@@ -145,34 +166,14 @@ class EntryRow extends StatelessWidget {
         onTap: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => ReceiptScreen(doc))),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Wrap(
-                      spacing: 10,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Serial(doc.number, size: 17),
-                        Text(w.kindOf(doc), style: const TextStyle(fontWeight: FontWeight.w600)),
-                      ],
-                    ),
-                    Text(name),
-                    Text(
-                      entry.delivery == Delivery.arrived
-                          ? w.dayAndTime(doc.at)
-                          : '${w.dayAndTime(doc.at)}  ·  ${entry.delivery == Delivery.waiting ? w.waitingMark : w.refusedMark}',
-                      style: TextStyle(fontSize: 14, color: waiting ? Tint.plum : Tint.soft),
-                    ),
-                  ],
+          child: bigLetters(context)
+              ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [about, Align(alignment: AlignmentDirectional.centerEnd, child: amount)],
+                )
+              : Row(
+                  children: [Expanded(child: about), const SizedBox(width: 12), MoneyColumn(child: amount)],
                 ),
-              ),
-              const SizedBox(width: 12),
-              MoneyText(doc.total, size: 19),
-            ],
-          ),
         ),
       ),
     );

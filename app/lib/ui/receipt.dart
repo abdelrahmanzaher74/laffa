@@ -178,6 +178,23 @@ class _Goods extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final w = context.w;
+    String named(Line line) => line.damaged ? '${line.name} (${w.damaged})' : line.name;
+    if (bigLetters(context)) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final line in lines) ...[
+            const Divider(),
+            const SizedBox(height: 6),
+            Text(named(line), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w500)),
+            Text(w.lineAmount(line), style: const TextStyle(fontSize: 14)),
+            Align(alignment: AlignmentDirectional.centerEnd, child: MoneyText(line.total, size: 15)),
+            const SizedBox(height: 6),
+          ],
+          const Divider(color: Tint.carbon),
+        ],
+      );
+    }
     const head = TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Tint.carbon);
     Widget cell(Widget child, {bool money = false}) => Padding(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 7),
@@ -204,7 +221,7 @@ class _Goods extends StatelessWidget {
             children: [
               cell(
                 Text(
-                  line.damaged ? '${line.name} (${w.damaged})' : line.name,
+                  named(line),
                   style: const TextStyle(fontSize: 15, height: 1.25),
                 ),
               ),

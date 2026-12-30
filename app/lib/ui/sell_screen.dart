@@ -222,6 +222,7 @@ class _Step extends StatelessWidget {
   Widget build(BuildContext context) {
     final off = onTap == null;
     return Semantics(
+      container: true,
       button: true,
       enabled: !off,
       label: label,

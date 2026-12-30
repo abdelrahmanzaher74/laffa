@@ -126,6 +126,14 @@ class _Stop extends StatelessWidget {
     final w = context.w;
     final wide = MediaQuery.sizeOf(context).width;
     final rightToLeft = Directionality.of(context) == TextDirection.rtl;
+    final big = bigLetters(context);
+    final small = Theme.of(context).textTheme.bodySmall;
+    final owing = customer.balance == 0
+        ? [Text(w.owesNothing, style: small)]
+        : [
+            Text(customer.balance > 0 ? w.owes : w.inCredit, style: small),
+            MoneyText(customer.balance.abs(), size: 18),
+          ];
     return Material(
       color: isNext ? const Color(0xFFF3F5FC) : Tint.sheet,
       shape: const Border(bottom: BorderSide(color: Tint.line)),
@@ -181,24 +189,22 @@ class _Stop extends StatelessWidget {
                             color: visited ? Tint.soft : Tint.text,
                           ),
                         ),
-                        if (customer.address.isNotEmpty) Text(customer.address, style: Theme.of(context).textTheme.bodySmall),
+                        if (customer.address.isNotEmpty) Text(customer.address, style: small),
+                        if (big) Wrap(spacing: 10, crossAxisAlignment: WrapCrossAlignment.center, children: owing),
                       ],
                     ),
                   ),
-                  const SizedBox(width: 10),
-                  ConstrainedBox(
-                    constraints: BoxConstraints(minWidth: wide * .27, maxWidth: wide * .34),
-                    child: Column(
-                      // On the right in both languages, so that the amounts stand under each other
-                      crossAxisAlignment: rightToLeft ? CrossAxisAlignment.start : CrossAxisAlignment.end,
-                      children: customer.balance == 0
-                          ? [Text(w.owesNothing, style: Theme.of(context).textTheme.bodySmall)]
-                          : [
-                              Text(customer.balance > 0 ? w.owes : w.inCredit, style: Theme.of(context).textTheme.bodySmall),
-                              MoneyText(customer.balance.abs(), size: 18),
-                            ],
+                  if (!big) ...[
+                    const SizedBox(width: 10),
+                    ConstrainedBox(
+                      constraints: BoxConstraints(minWidth: wide * .27, maxWidth: wide * .34),
+                      child: Column(
+                        // On the right in both languages, so that the amounts stand under each other
+                        crossAxisAlignment: rightToLeft ? CrossAxisAlignment.start : CrossAxisAlignment.end,
+                        children: owing,
+                      ),
                     ),
-                  ),
+                  ],
                 ],
               ),
             ),

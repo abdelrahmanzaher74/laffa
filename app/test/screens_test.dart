@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:laffa/data/office_link.dart';
+import 'package:laffa/ui/parts.dart';
 import 'package:laffa/ui/receipt.dart';
 import 'package:laffa_core/laffa_core.dart';
 
@@ -14,6 +15,7 @@ void main() {
       final app = AppUnderTest(tester, language: language, fontSize: fontSize);
       final w = app.w, demo = DemoCompany(arabic: language == 'ar');
       final [nour, sayed, kiosk, ...] = demo.customers;
+      Finder choice(String text) => find.descendant(of: find.byWidgetPredicate((x) => x is Choice), matching: find.text(text));
       await app.open();
       await app.shoot('01-welcome');
       await app.tap(w.haveCode);
@@ -32,7 +34,7 @@ void main() {
       await app.tap(app.labelled(w.add(demo.products[0].name)));
       expect(find.text(w.noneLeft), findsOne, reason: 'the van holds two cartons of tea');
       await app.tap(app.labelled(w.add(demo.products[2].name)));
-      await app.tap(w.piece);
+      await app.tap(choice(w.piece));
       await app.tap(app.labelled(w.add(demo.products[1].name)));
       await app.tap(find.text('1'), at: 0);
       await app.shoot('05-keypad');
@@ -82,8 +84,8 @@ void main() {
       // Something came back broken
       await app.tap(find.text(nour.name));
       await app.tap(w.takeBack);
-      await app.tap(w.damaged);
-      await app.tap(w.piece);
+      await app.tap(choice(w.damaged));
+      await app.tap(choice(w.piece));
       await app.tap(app.labelled(w.add(demo.products[2].name)));
       await app.shoot('13-return');
       await app.tap(w.continueButton);
@@ -122,6 +124,8 @@ void main() {
       await app.tap(w.closeNow, at: 1);
       await app.shoot('24-close-sheet');
       await app.tap(w.done);
+      await app.shoot('27-after-close');
+      await app.tap(w.tabRoute);
       expect(find.textContaining(w.visitedOf(0, 7)), findsOne, reason: 'a new day');
 
       await app.tap(find.byTooltip(w.settings));
