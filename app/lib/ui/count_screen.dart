@@ -29,6 +29,19 @@ class _CountScreenState extends State<CountScreen> {
   int? _cash;
   var _busy = false;
 
+  /// What the counting started from. When goods arrive meanwhile, what was counted is no longer true.
+  late DayReport _seen = widget.start.today;
+  var _changed = false;
+
+  void _startAgainIfChanged(DayReport day) {
+    if (_busy || day.stock == _seen.stock && day.expectedCash == _seen.expectedCash) return;
+    _changed = _cash != null || _good.isNotEmpty || _damaged.isNotEmpty;
+    _seen = day;
+    _cash = null;
+    _good.clear();
+    _damaged.clear();
+  }
+
   int _toCount(DayReport day) =>
       (_cash == null ? 1 : 0) +
       day.lines.where((l) => !_good.containsKey(l.productId)).length +
@@ -80,7 +93,6 @@ class _CountScreenState extends State<CountScreen> {
     } on NotSavedException {
       if (!mounted) return;
       setState(() => _busy = false);
-      say(context, w.dayChanged);
     }
   }
 
@@ -88,6 +100,7 @@ class _CountScreenState extends State<CountScreen> {
   Widget build(BuildContext context) => WithBook(
     builder: (context, now) {
       final w = context.w, day = now.today;
+      _startAgainIfChanged(day);
       final left = _toCount(day);
       return LaffaPage(
         title: w.countTitle,
@@ -96,6 +109,7 @@ class _CountScreenState extends State<CountScreen> {
         child: ListView(
           padding: const EdgeInsets.only(bottom: 24),
           children: [
+            if (_changed) Warning(w.dayChanged),
             _CashCount(
               expected: day.expectedCash,
               counted: _cash,

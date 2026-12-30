@@ -165,6 +165,36 @@ void main() {
     }
   });
 
+  testWidgets('goods that arrive during the count start it again', (tester) async {
+    final app = AppUnderTest(tester, language: 'en');
+    final w = app.w;
+    await app.open();
+    await app.tap(w.tryDemo);
+    await app.tap(w.tabClose);
+    await app.tap(w.startCount);
+    await app.tap(w.matches);
+    expect(find.text(w.noDifference), findsOne);
+    final all = find.text(w.toCount(demo.products.length));
+    expect(all, findsWidgets);
+
+    await tester.runAsync(
+      () => app.book.apply(
+        SyncReply(
+          cursor: 1,
+          loads: [Load(id: newId(), at: DateTime.now(), pieces: {sugar.id: 10})],
+          rep: demo.rep,
+          company: demo.company,
+        ),
+        token: '',
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(w.dayChanged), findsOne);
+    expect(find.text(w.noDifference), findsNothing);
+    expect(find.text(w.toCount(demo.products.length + 1)), findsWidgets);
+    await app.close();
+  });
+
   testWidgets('signing in with a code, and a connection that is not there', (tester) async {
     final link = ShakyLink(_FixedOffice())..offline = true;
     final app = AppUnderTest(tester, language: 'en', link: link);

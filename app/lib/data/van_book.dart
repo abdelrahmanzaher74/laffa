@@ -213,7 +213,7 @@ class VanBook {
   });
 
   Future<void> _wipe() async {
-    for (final table in [_db.outbox, _db.docs, _db.loads, _db.days, _db.customers, _db.products, _db.accounts]) {
+    for (final table in <TableInfo<Table, Object?>>[_db.outbox, _db.docs, _db.loads, _db.days, _db.customers, _db.products, _db.accounts]) {
       await _db.delete(table).go();
     }
   }

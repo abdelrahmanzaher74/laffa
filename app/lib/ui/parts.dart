@@ -14,6 +14,8 @@ class MoneyText extends StatelessWidget {
   final Color color;
   final FontWeight weight;
 
+  static const _evenDigits = [FontFeature.tabularFigures()];
+
   @override
   Widget build(BuildContext context) {
     final scaled = MediaQuery.textScalerOf(context).scale(size);
@@ -29,7 +31,7 @@ class MoneyText extends StatelessWidget {
               children: [
                 Text(
                   '${piastres < 0 ? '−' : ''}${poundsPart(piastres)}',
-                  style: TextStyle(fontSize: size, height: 1.2, fontWeight: weight, color: color),
+                  style: TextStyle(fontSize: size, height: 1.2, fontWeight: weight, color: color, fontFeatures: _evenDigits),
                 ),
                 Container(
                   width: 1,
@@ -39,7 +41,7 @@ class MoneyText extends StatelessWidget {
                 ),
                 Text(
                   piastresPart(piastres),
-                  style: TextStyle(fontSize: size * .78, height: 1.2, fontWeight: weight, color: color),
+                  style: TextStyle(fontSize: size * .78, height: 1.2, fontWeight: weight, color: color, fontFeatures: _evenDigits),
                 ),
               ],
             ),
@@ -48,6 +50,20 @@ class MoneyText extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Amounts under each other, with their red lines in one line, in Arabic too.
+class MoneyColumn extends StatelessWidget {
+  const MoneyColumn({super.key, required this.child, this.width = 104});
+
+  final Widget child;
+  final double width;
+
+  @override
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(minWidth: MediaQuery.textScalerOf(context).scale(width)),
+    child: Align(alignment: Alignment.centerRight, widthFactor: 1, heightFactor: 1, child: child),
+  );
 }
 
 /// The red printed number.
@@ -280,7 +296,7 @@ class SumRow extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 12),
-        MoneyText(value, size: strong ? 22 : 17, color: color),
+        MoneyColumn(child: MoneyText(value, size: strong ? 22 : 17, color: color)),
       ],
     ),
   );

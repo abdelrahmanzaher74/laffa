@@ -179,9 +179,9 @@ class _Goods extends StatelessWidget {
   Widget build(BuildContext context) {
     final w = context.w;
     const head = TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: Tint.carbon);
-    Widget cell(Widget child, {bool end = false}) => Padding(
+    Widget cell(Widget child, {bool money = false}) => Padding(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 7),
-      child: Align(alignment: end ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart, child: child),
+      child: Align(alignment: money ? Alignment.centerRight : AlignmentDirectional.centerStart, child: child),
     );
     return Table(
       columnWidths: const {0: FlexColumnWidth(1.35), 1: FlexColumnWidth(), 2: FlexColumnWidth(.95)},
@@ -196,7 +196,7 @@ class _Goods extends StatelessWidget {
           children: [
             cell(Text(w.item, style: head)),
             cell(Text(w.quantity, style: head)),
-            cell(Text(w.total, style: head), end: true),
+            cell(Text(w.total, style: head), money: true),
           ],
         ),
         for (final line in lines)
@@ -209,7 +209,7 @@ class _Goods extends StatelessWidget {
                 ),
               ),
               cell(Text(w.lineAmount(line), style: const TextStyle(fontSize: 14, height: 1.25))),
-              cell(MoneyText(line.total, size: 15), end: true),
+              cell(MoneyText(line.total, size: 15), money: true),
             ],
           ),
       ],

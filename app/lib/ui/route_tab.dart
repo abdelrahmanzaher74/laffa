@@ -124,6 +124,8 @@ class _Stop extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final w = context.w;
+    final wide = MediaQuery.sizeOf(context).width;
+    final rightToLeft = Directionality.of(context) == TextDirection.rtl;
     return Material(
       color: isNext ? const Color(0xFFF3F5FC) : Tint.sheet,
       shape: const Border(bottom: BorderSide(color: Tint.line)),
@@ -184,19 +186,17 @@ class _Stop extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  Flexible(
-                    flex: 0,
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * .34),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: customer.balance == 0
-                            ? [Text(w.owesNothing, textAlign: TextAlign.end, style: Theme.of(context).textTheme.bodySmall)]
-                            : [
-                                Text(customer.balance > 0 ? w.owes : w.inCredit, style: Theme.of(context).textTheme.bodySmall),
-                                MoneyText(customer.balance.abs(), size: 18),
-                              ],
-                      ),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(minWidth: wide * .27, maxWidth: wide * .34),
+                    child: Column(
+                      // On the right in both languages, so that the amounts stand under each other
+                      crossAxisAlignment: rightToLeft ? CrossAxisAlignment.start : CrossAxisAlignment.end,
+                      children: customer.balance == 0
+                          ? [Text(w.owesNothing, style: Theme.of(context).textTheme.bodySmall)]
+                          : [
+                              Text(customer.balance > 0 ? w.owes : w.inCredit, style: Theme.of(context).textTheme.bodySmall),
+                              MoneyText(customer.balance.abs(), size: 18),
+                            ],
                     ),
                   ),
                 ],

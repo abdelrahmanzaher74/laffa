@@ -143,7 +143,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               ),
                             ),
                             const SizedBox(width: 10),
-                            MoneyText(line.total),
+                            MoneyColumn(child: MoneyText(line.total)),
                           ],
                         ),
                       ),
@@ -169,7 +169,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             const SizedBox(width: 10),
                             picked.discount == 0
                                 ? Text(w.noDiscount, style: const TextStyle(color: Tint.soft))
-                                : MoneyText(-picked.discount),
+                                : MoneyColumn(child: MoneyText(-picked.discount)),
                           ],
                         ),
                       ),

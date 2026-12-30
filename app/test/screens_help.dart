@@ -48,15 +48,34 @@ class AppUnderTest {
   }
 
   Future<void> tap(Object what, {int at = 0}) async {
-    final finder = switch (what) {
+    final all = switch (what) {
       Finder() => what,
       String() => find.text(what),
       _ => throw ArgumentError(what),
-    }.at(at);
+    };
+    await see(all);
+    final finder = all.at(at);
     await tester.ensureVisible(finder);
     await tester.pumpAndSettle();
     await tester.tap(finder);
     await tester.pumpAndSettle();
+  }
+
+  /// Scrolls the list from its top until [what] is on the screen.
+  Future<void> see(Finder what) async {
+    if (what.evaluate().isNotEmpty) return;
+    for (final element in find.byType(Scrollable).evaluate()) {
+      final position = (element as StatefulElement).state as ScrollableState;
+      if (axisDirectionToAxis(position.axisDirection) != Axis.vertical) continue;
+      for (var at = 0.0; ; at += 150) {
+        position.position.jumpTo(at.clamp(0, position.position.maxScrollExtent));
+        await tester.pumpAndSettle();
+        if (what.evaluate().isNotEmpty) return;
+        if (at >= position.position.maxScrollExtent) break;
+      }
+    }
+    final seen = find.byType(Text).evaluate().map((e) => (e.widget as Text).data ?? (e.widget as Text).textSpan?.toPlainText());
+    fail('$what is not on the screen. There is: ${seen.join(' | ')}');
   }
 
   Finder labelled(String label) => find.byWidgetPredicate((widget) => widget is Semantics && widget.properties.label == label);

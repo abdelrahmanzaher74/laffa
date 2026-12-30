@@ -15,7 +15,7 @@ class Entry {
 
 /// Everything the screens show, read in one go, so no two parts of a screen disagree.
 class Snapshot {
-  const Snapshot({
+  Snapshot({
     required this.rep,
     required this.company,
     required this.book,

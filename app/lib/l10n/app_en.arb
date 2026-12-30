@@ -326,7 +326,7 @@
     }
   },
   "back": "Back",
-  "dayChanged": "Goods arrived or a receipt was written while you counted. The numbers are updated, check them.",
+  "dayChanged": "Goods arrived or a receipt was written while you counted. Count again from the start.",
   "nothingToClose": "Nothing happened since the last closing.",
   "counted": "Counted",
   "difference": "Difference",
