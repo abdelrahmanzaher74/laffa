@@ -187,19 +187,36 @@ void main() {
     final hotel = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     addTearDown(() => hotel.close(force: true));
     var answer = '<html>Welcome! Sign in to our Wi-Fi</html>';
+    List<int>? page;
     hotel.listen((request) async {
       await request.drain<void>();
-      request.response.write(answer);
+      request.response.add(page ?? utf8.encode(answer));
       await request.response.close();
     });
     final link = HttpOfficeLink(), request = SyncRequest(cursor: 0, docs: const []);
     final at = Uri.parse('http://127.0.0.1:${hotel.port}');
     Matcher trouble() => throwsA(isA<LinkException>().having((e) => e.problem, 'problem', LinkProblem.trouble));
     await expectLater(link.sync(at, 't', request), trouble());
+    page = [0xe3, 0xd1, 0xcd, 0xc8, 0xc7]; // a greeting in Windows-1256, which is not valid UTF-8
+    await expectLater(link.sync(at, 't', request), trouble());
+    page = null;
     answer = '{"accepted": "everything"}';
     await expectLater(link.sync(at, 't', request), trouble());
     answer = jsonEncode({'ok': true});
     await expectLater(link.signIn(at, const SignInRequest(code: '1', device: 'd')), trouble());
+  });
+
+  test('something nobody thought of goes wrong: the receipts stay, and sending goes on', () async {
+    await phone.sell();
+    phone.link.beforeAnswer = () async => throw StateError('surprise');
+    await phone.sender.send();
+    expect(phone.sender.state.busy, isFalse);
+    expect(phone.sender.state.problem, LinkProblem.trouble);
+    expect(await phone.unsent, 1);
+    phone.link.beforeAnswer = null;
+    await phone.sender.send();
+    expect(phone.sender.state.problem, isNull);
+    await expectSame(receipts: 1);
   });
 
   test('a phone that the office does not know keeps its receipts', () async {

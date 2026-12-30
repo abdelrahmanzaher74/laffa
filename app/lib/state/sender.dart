@@ -58,6 +58,10 @@ class Sender extends Cubit<SendState> {
       } while (_again && signedIn && !isClosed);
     } on LinkException catch (failure) {
       problem = failure.problem;
+    } catch (error, stack) {
+      // Whatever it was, the receipts are still in the outbox. Sending must not stop for good because of it
+      addError(error, stack);
+      problem = LinkProblem.trouble;
     }
     if (isClosed) return;
     emit(SendState(problem: problem));

@@ -79,7 +79,8 @@ class HttpOfficeLink implements OfficeLink {
     if (token != null) request.headers.set('Authorization', 'Bearer $token');
     request.add(utf8.encode(jsonEncode(body)));
     final response = await request.close();
-    final text = await utf8.decodeStream(response);
+    // A sign-in page may be in an old Arabic encoding. It must not stop the app, only be told apart from the office
+    final text = await const Utf8Decoder(allowMalformed: true).bind(response).join();
     Object? json;
     try {
       json = jsonDecode(text);
