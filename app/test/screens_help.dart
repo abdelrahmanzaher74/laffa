@@ -20,13 +20,18 @@ class AppUnderTest {
   final ShakyLink? link;
   final _picture = GlobalKey();
 
+  /// The clock at the top of a phone, and the line at the bottom.
+  static const _bars = FakeViewPadding(top: 56, bottom: 32);
+
   late final VanBook book = memoryBook();
   late final Words w = lookupWords(Locale(language));
 
   Future<void> open({Size size = const Size(400, 860)}) async {
     tester.view
       ..devicePixelRatio = 2
-      ..physicalSize = size * 2;
+      ..physicalSize = size * 2
+      ..padding = _bars
+      ..viewPadding = _bars;
     tester.platformDispatcher.textScaleFactorTestValue = fontSize;
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);

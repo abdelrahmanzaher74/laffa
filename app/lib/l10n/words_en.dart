@@ -366,11 +366,14 @@ class WordsEn extends Words {
   String get notTax => 'This is not a tax invoice';
 
   @override
-  String get share => 'Send to the customer';
+  String get share => 'Send receipt';
 
   @override
-  String shareText(String number, String company) {
-    return 'Receipt $number from $company';
+  String get shareReport => 'Send the report';
+
+  @override
+  String shareText(String kind, String number, String company) {
+    return '$kind $number, $company';
   }
 
   @override
@@ -381,6 +384,9 @@ class WordsEn extends Words {
 
   @override
   String get allArrived => 'The office has everything';
+
+  @override
+  String get arrivedMark => 'The office has it';
 
   @override
   String allArrivedAt(String time) {

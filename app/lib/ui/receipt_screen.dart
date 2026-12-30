@@ -33,7 +33,9 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
 
   Future<void> _share(Snapshot now) async {
     setState(() => _busy = true);
-    final text = context.w.shareText(widget.doc.number, now.company.name);
+    // Marked as left to right. In an Arabic line the number would turn around otherwise
+    final number = '\u2066${widget.doc.number}\u2069';
+    final text = context.w.shareText(context.w.kindOf(widget.doc), number, now.company.name);
     try {
       final picture = await receiptPicture(context, _sheet(now));
       final file = File('${(await getTemporaryDirectory()).path}/laffa-${widget.doc.number}.png');
@@ -56,13 +58,17 @@ class _ReceiptScreenState extends State<ReceiptScreen> {
         subtitle: Text(switch (delivery) {
           Delivery.waiting => '${w.saved}. ${w.waitingMark}',
           Delivery.refused => w.refusedMark,
-          Delivery.arrived => w.allArrived,
+          Delivery.arrived => w.arrivedMark,
         }),
         bottom: Row(
           children: [
             Expanded(
               flex: 3,
-              child: BigButton(w.share, icon: Icons.share_sharp, onTap: _busy ? null : () => _share(now)),
+              child: BigButton(
+                doc is DayClose ? w.shareReport : w.share,
+                icon: Icons.share_sharp,
+                onTap: _busy ? null : () => _share(now),
+              ),
             ),
             const SizedBox(width: 10),
             Expanded(flex: 2, child: BigButton(w.done, tone: Tone.white, onTap: () => Navigator.pop(context))),

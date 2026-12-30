@@ -89,6 +89,7 @@ class _Tabs extends StatelessWidget {
             for (final (i, (icon, label)) in tabs.indexed)
               Expanded(
                 child: Semantics(
+                  container: true,
                   button: true,
                   selected: i == chosen,
                   child: InkWell(

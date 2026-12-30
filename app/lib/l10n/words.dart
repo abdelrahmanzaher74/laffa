@@ -730,14 +730,20 @@ abstract class Words {
   /// No description provided for @share.
   ///
   /// In en, this message translates to:
-  /// **'Send to the customer'**
+  /// **'Send receipt'**
   String get share;
+
+  /// No description provided for @shareReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the report'**
+  String get shareReport;
 
   /// No description provided for @shareText.
   ///
   /// In en, this message translates to:
-  /// **'Receipt {number} from {company}'**
-  String shareText(String number, String company);
+  /// **'{kind} {number}, {company}'**
+  String shareText(String kind, String number, String company);
 
   /// No description provided for @done.
   ///
@@ -756,6 +762,12 @@ abstract class Words {
   /// In en, this message translates to:
   /// **'The office has everything'**
   String get allArrived;
+
+  /// No description provided for @arrivedMark.
+  ///
+  /// In en, this message translates to:
+  /// **'The office has it'**
+  String get arrivedMark;
 
   /// No description provided for @allArrivedAt.
   ///

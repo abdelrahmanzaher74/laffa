@@ -39,11 +39,21 @@ def shoot(name):
         file.write(adb("exec-out", "screencap", "-p", binary=True))
 
 
+def touch(node):
+    left, top, right, bottom = map(int, re.findall(r"\d+", node["bounds"]))
+    adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
+    time.sleep(1)
+
+
 def wait(text, seconds=60, last=False):
     end = time.time() + seconds
     seen = []
     while time.time() < end:
         seen = nodes()
+        # A slow emulator may ask this about its own screen. About our app it would be a failure
+        if any("System UI isn't responding" in words(n) for n in seen):
+            touch(next(n for n in seen if words(n).strip() == "Wait"))
+            continue
         found = [n for n in seen if text in words(n)]
         if found:
             print("saw:", text, flush=True)
@@ -54,10 +64,7 @@ def wait(text, seconds=60, last=False):
 
 
 def tap(text, **how):
-    node = wait(text, **how)
-    left, top, right, bottom = map(int, re.findall(r"\d+", node["bounds"]))
-    adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
-    time.sleep(1)
+    touch(wait(text, **how))
 
 
 def press(keys):
@@ -65,16 +72,13 @@ def press(keys):
         exact = [n for n in nodes() if words(n).strip() == key]
         if not exact:
             raise SystemExit(f"no key {key!r} on the keypad")
-        left, top, right, bottom = map(int, re.findall(r"\d+", exact[0]["bounds"]))
-        adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
+        touch(exact[0])
     tap("OK")
 
 
 def fill(number, text):
     field = [n for n in nodes() if n["class"] == "android.widget.EditText"][number]
-    left, top, right, bottom = map(int, re.findall(r"\d+", field["bounds"]))
-    adb("shell", "input", "tap", str((left + right) // 2), str((top + bottom) // 2))
-    time.sleep(1)
+    touch(field)
     adb("shell", "input", "text", text)
     if "mInputShown=true" in adb("shell", "dumpsys", "input_method"):
         adb("shell", "input", "keyevent", "4")  # closes the keyboard
@@ -91,10 +95,14 @@ def airplane(on):
         ["adb", "shell", "cmd", "connectivity", "airplane-mode", "enable" if on else "disable"], capture_output=True, text=True
     )
     if done.returncode or "Unknown" in done.stdout + done.stderr or "No shell command" in done.stdout + done.stderr:
-        # Android 8 has no such command. The setting and the radios do the same
+        # Android 8 has no such command. The setting, its announcement and the radios do the same,
+        # and the loop below makes sure that it worked
+        adb("root", check=False)
+        adb("wait-for-device")
         adb("shell", "settings", "put", "global", "airplane_mode_on", "1" if on else "0")
-        adb("shell", "svc", "wifi", "disable" if on else "enable")
-        adb("shell", "svc", "data", "disable" if on else "enable")
+        adb("shell", "am", "broadcast", "-a", "android.intent.action.AIRPLANE_MODE", "--ez", "state", str(on).lower(), check=False)
+        for radio in ("wifi", "data"):
+            adb("shell", "svc", radio, "disable" if on else "enable", check=False)
     end = time.time() + 90
     while time.time() < end:
         if online() != on:

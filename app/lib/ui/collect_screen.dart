@@ -81,6 +81,7 @@ class _CollectScreenState extends State<CollectScreen> {
                   Text(w.amount, style: const TextStyle(color: Tint.soft)),
                   const SizedBox(height: 4),
                   Semantics(
+                    container: true,
                     button: true,
                     child: InkWell(
                       onTap: _ask,

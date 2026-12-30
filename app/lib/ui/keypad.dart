@@ -147,6 +147,7 @@ class _Key extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.all(3),
     child: Semantics(
+      container: true,
       button: true,
       label: name == '<' ? context.w.clear : name,
       excludeSemantics: true,

@@ -213,10 +213,14 @@
     }
   },
   "notTax": "This is not a tax invoice",
-  "share": "Send to the customer",
-  "shareText": "Receipt {number} from {company}",
+  "share": "Send receipt",
+  "shareReport": "Send the report",
+  "shareText": "{kind} {number}, {company}",
   "@shareText": {
     "placeholders": {
+      "kind": {
+        "type": "String"
+      },
       "number": {
         "type": "String"
       },
@@ -228,6 +232,7 @@
   "done": "Done",
   "saved": "Saved on this phone",
   "allArrived": "The office has everything",
+  "arrivedMark": "The office has it",
   "allArrivedAt": "The office has everything · {time}",
   "@allArrivedAt": {
     "placeholders": {

@@ -106,10 +106,12 @@
   "receivedFrom": "استلمنا من {name}",
   "notTax": "هذا الإيصال ليس فاتورة ضريبية",
   "share": "ابعت للعميل",
-  "shareText": "إيصال رقم {number} من {company}",
+  "shareReport": "ابعت التقفيل",
+  "shareText": "{kind} رقم {number}، {company}",
   "done": "تم",
   "saved": "اتحفظ على الموبايل",
   "allArrived": "كل الورق وصل المكتب",
+  "arrivedMark": "وصلت المكتب",
   "allArrivedAt": "كل الورق وصل المكتب · {time}",
   "nothingYet": "لسه مفيش ورق النهارده",
   "willSend": "هتتبعت لوحدها أول ما يبقى فيه نت.",
@@ -184,7 +186,7 @@
   "ok": "تمام",
   "pagePhone": "تليفون",
   "address": "العنوان",
-  "cartons": "{count, plural, few{{count} كراتين} other{{count} كرتونة}}",
-  "pieces": "{count, plural, few{{count} قطع} other{{count} قطعة}}",
+  "cartons": "{count, plural, two{{count} كرتونة} few{{count} كراتين} other{{count} كرتونة}}",
+  "pieces": "{count, plural, two{{count} قطعة} few{{count} قطع} other{{count} قطعة}}",
   "unsent": "{count, plural, one{ورقة واحدة لسه ما اتبعتتش} two{ورقتين لسه ما اتبعتوش} few{{count} ورقات لسه ما اتبعتوش} other{{count} ورقة لسه ما اتبعتتش}}"
 }

@@ -367,8 +367,11 @@ class WordsAr extends Words {
   String get share => 'ابعت للعميل';
 
   @override
-  String shareText(String number, String company) {
-    return 'إيصال رقم $number من $company';
+  String get shareReport => 'ابعت التقفيل';
+
+  @override
+  String shareText(String kind, String number, String company) {
+    return '$kind رقم $number، $company';
   }
 
   @override
@@ -379,6 +382,9 @@ class WordsAr extends Words {
 
   @override
   String get allArrived => 'كل الورق وصل المكتب';
+
+  @override
+  String get arrivedMark => 'وصلت المكتب';
 
   @override
   String allArrivedAt(String time) {
@@ -647,6 +653,7 @@ class WordsAr extends Words {
       locale: localeName,
       other: '$count كرتونة',
       few: '$count كراتين',
+      two: '$count كرتونة',
     );
     return '$_temp0';
   }
@@ -658,6 +665,7 @@ class WordsAr extends Words {
       locale: localeName,
       other: '$count قطعة',
       few: '$count قطع',
+      two: '$count قطعة',
     );
     return '$_temp0';
   }
